@@ -1,5 +1,5 @@
 
-src="/Try2_FA_all"
+src="/try2_FA"
 dest="/FA"
 list="IDs.txt"
 
@@ -8,9 +8,9 @@ mkdir -p "$dest"
 while IFS= read -r id || [ -n "$id" ]; do
   id=$(echo "$id" | tr -d '\r[:space:]')   # strip stray whitespace/Windows line endings
   [ -z "$id" ] && continue
-  file="$src/sub-${id}_ses-01_dti_FA.nii.gz"
+  file="$src/sub-${id}/dwi/alps/dti_FA.nii.gz"
   if [ -f "$file" ]; then
-    cp "$file" "$dest/"
+    cp "$file" "$dest/${id}_dti_FA.nii.gz"
   else
     echo "Missing: $file"
   fi
