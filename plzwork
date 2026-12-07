@@ -1,3 +1,17 @@
+
+list="ids.txt"
+
+while IFS= read -r id || [ -n "$id" ]; do
+  id=$(echo "$id" | tr -d '\r[:space:]')   # strip stray whitespace/Windows line endings
+  [ -z "$id" ] && continue
+  file="Try2_FA_ll/sub-${id}_ses-01_dti_FA.nii.gz"
+  if [ -f "$file" ]; then
+    cp "$file" FA
+  else
+    echo "Missing: $file"
+  fi
+done < "$list"
+
 ## Set up enviorment
 ml mamba
 source activate myENV
