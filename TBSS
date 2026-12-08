@@ -1,0 +1,2 @@
+tbss_1_preproc *.nii.gz
+tbss_2_reg -T
