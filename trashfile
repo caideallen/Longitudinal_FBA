@@ -1,5 +1,9 @@
 ## Random so I can stop having a million files everythere
 
+## Delete in mass
+find . -maxdepth 1 -type f \( -name '*_mask*' -o -name '*_to*' \) -print
+find . -maxdepth 1 -type f \( -name '*_mask*' -o -name '*_to*' \) -delete
+
 #QC command
 mrview step3.3_ants.mif -overlay.load step3.2_dialatemask.mif -overlay.opacity .2
 
